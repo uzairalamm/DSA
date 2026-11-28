@@ -59,10 +59,11 @@ public:
 
         while (currentNode != nullptr)
         {
-            cout << currentNode->data << endl;
+            cout << currentNode->data << " ";
 
             currentNode = currentNode->next;
         }
+        cout << endl;
     }
     ~Stack()
     {
@@ -80,16 +81,16 @@ int main()
 {
     Stack myStack;
 
-    myStack.push(10);
-    myStack.push(20);
-    myStack.push(30);
-    myStack.push(40);
+    myStack.pushElement(10);
+    myStack.pushElement(20);
+    myStack.pushElement(30);
+    myStack.pushElement(40);
 
     myStack.display();
 
     cout << "Top element: " << myStack.peek() << endl;
 
-    myStack.pop();
+    myStack.popElement();
 
     cout << "After pop:" << endl;
 
