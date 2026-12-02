@@ -20,13 +20,10 @@ public:
         name = passengerName;
         phone = passengerPhone;
     }
-
-    int getPassengerId()
-    {
-        return passengerId;
-    }
-
-    void display()
+    string getName() const { return name; }
+    string getPhone() const { return phone; }
+    int getPassengerId() const { return passengerId; }
+    void display() const
     {
         cout << "Passenger " << passengerId << ": " << name << " | " << phone << endl;
     }
