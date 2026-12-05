@@ -278,7 +278,95 @@ public:
         }
         cout << endl;
     }
+    friend void bubbleSort(LinkedList &List);
+    friend void selectionSort(LinkedList &List);
+    friend void insertionSort(LinkedList &List);
 };
+
+void bubbleSort(LinkedList &List)
+{
+    if (List.head == nullptr || List.head->next == nullptr)
+        return;
+
+    int count = 0;
+    Node *currentNode = List.head;
+    while (currentNode != nullptr)
+    {
+        count++;
+        currentNode = currentNode->next;
+    }
+
+    for (int i = 0; i < count - 1; i++)
+    {
+        Node *currentNode = List.head;
+        Node *nextNode = currentNode->next;
+
+        for (int j = 0; j < count - 1 - i; j++)
+        {
+            if (currentNode->productID > nextNode->productID)
+                swap(currentNode->productID, nextNode->productID);
+
+            currentNode = nextNode;
+            nextNode = nextNode->next;
+        }
+    }
+}
+
+void selectionSort(LinkedList &List)
+{
+    if (List.head == nullptr || List.head->next == nullptr)
+        return;
+
+    Node *curentNode = List.head;
+    while (curentNode != nullptr)
+    {
+
+        Node *minNode = curentNode;
+        Node *nextNode = curentNode->next;
+        while (nextNode != nullptr)
+        {
+            if (minNode->productID > nextNode->productID)
+                minNode = nextNode;
+            nextNode = nextNode->next;
+        }
+        if (minNode != curentNode)
+            swap(minNode->productID, curentNode->productID);
+        curentNode = curentNode->next;
+    }
+}
+
+void insertionSort(LinkedList &List)
+{
+    if (List.head == nullptr || List.head->next == nullptr)
+        return;
+
+    Node *sorted = nullptr;
+    Node *currentNode = List.head;
+
+    while (currentNode != nullptr)
+    {
+        Node *nextNode = currentNode->next;
+
+        if (sorted == nullptr || sorted->productID >= currentNode->productID)
+        {
+            currentNode->next = sorted;
+            sorted = currentNode;
+        }
+        else
+        {
+            Node *temp = sorted;
+            while (temp->next != nullptr && temp->next->productID < currentNode->productID)
+                temp = temp->next;
+
+            currentNode->next = temp->next;
+            temp->next = currentNode;
+        }
+
+        currentNode = nextNode;
+    }
+
+    List.head = sorted;
+}
 
 int main()
 {
@@ -287,7 +375,8 @@ int main()
     list.insertAtEnd("O102");
     list.traversal();
     list.insertAtBeginning("O100");
-    list.insertBefore("O101", "O1010");
-    list.insertAfter("O101", "O1015");
+    list.insertBefore("O101", "O105");
+    list.insertAfter("O101", "O106");
+    bubbleSort(list);
     list.traversal();
 }

@@ -43,18 +43,6 @@ class BookingSystem
         return -1;
     }
 
-    bool passengerExists(int id)
-    {
-        for (int i = 0; i < passengers.size(); i++)
-        {
-            if (passengers[i].getPassengerId() == id)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
-
     string getCityByCode(string code)
     {
         for (int i = 0; i < airports.size(); i++)
@@ -71,9 +59,9 @@ public:
     BookingSystem() : nextTicketId(1001) {}
     ~BookingSystem()
     {
-        for (unordered_map<int, Ticket *>::iterator it = tickets.begin(); it != tickets.end(); it++)
+        for (auto entry : tickets)
         {
-            delete it->second;
+            delete entry.second;
         }
     }
     void addAirport()
@@ -191,7 +179,7 @@ public:
 
         cout << "Enter passenger ID: ";
         cin >> passengerID;
-        if (!passengerExists(passengerID))
+        if (findPassengerIndex(passengerID) == -1)
         {
             string name, phone;
             cout << "New passenger. Enter name: ";
@@ -237,7 +225,7 @@ public:
         }
     }
 
-    int findPassengerIndex(int id) const
+    int findPassengerIndex(int id)
     {
         for (int i = 0; i < passengers.size(); i++)
         {
